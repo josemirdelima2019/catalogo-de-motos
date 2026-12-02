@@ -169,6 +169,61 @@ s.innerHTML='<video src="azx-160-xtreme.mp4" poster="azx-160-xtreme-poster.jpg" 
 c.parentNode.insertBefore(s,c);
 });
 </script>
+<style>
+.mz{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9000;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 16px;background:#0a1f8f;color:#fff;font:700 14px 'Public Sans',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+.mz:focus-visible{outline:3px solid #1fc34a;outline-offset:2px}
+.mz .mi{font-size:18px;line-height:1}
+.mz.on .mi{animation:mzp 1.2s ease-in-out infinite}
+@keyframes mzp{50%{transform:scale(1.25)}}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var a=new Audio("musica-locagora.mp3");a.loop=true;a.volume=0.35;a.preload="auto";
+var b=document.createElement("button");b.type="button";b.className="mz";
+function ui(on){b.className="mz"+(on?" on":"");b.innerHTML='<span class="mi">'+(on?"🎵":"🔇")+'</span><span>'+(on?"Música ligada":"Ligar música")+'</span>';b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Desligar a música de fundo":"Ligar a música de fundo")}
+function play(){var p=a.play();if(p&&p.then){p.then(function(){ui(true)},function(){ui(false)})}else ui(true)}
+ui(false);document.body.appendChild(b);
+var user=false;
+b.addEventListener("click",function(e){e.stopPropagation();user=true;if(a.paused)play();else{a.pause();ui(false)}});
+function first(e){if(user||b.contains(e.target))return;user=true;["pointerdown","keydown"].forEach(function(t){document.removeEventListener(t,first,true)});play()}
+["pointerdown","keydown"].forEach(function(t){document.addEventListener(t,first,true)});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&!a.paused){a.pause();ui(false)}});
+});
+</script>
+<style>
+.vf{max-width:1040px;margin:14px auto;width:calc(100% - 24px);box-sizing:border-box;background:#fff;border:1.5px solid #d6ddf2;border-radius:20px;padding:18px 16px;font-family:'Public Sans',sans-serif;color:#14202b}
+.vf h2{margin:0 0 4px;font:800 24px/1.15 Archivo,sans-serif;color:#0a1f8f}
+.vf p{margin:0 0 14px;color:#566574;font-size:15px}
+.vf .vg{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
+.vf figure{margin:0}
+.vf video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#091437;display:block;object-fit:cover}
+.vf figcaption{margin-top:8px;text-align:center;font:800 16px Archivo,sans-serif;color:#0a1f8f}
+.vf a.cta{display:block;margin-top:14px;max-width:560px;text-align:center;background:#1fc34a;color:#fff;font-weight:800;text-decoration:none;padding:14px;border-radius:12px;font-size:16px}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var c=document.getElementById("chips");if(!c)return;
+var s=document.createElement("section");s.className="vf";
+function v(n,l){return '<figure><video src="factor-dx-'+n+'.mp4" poster="factor-dx-'+n+'-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Vídeo da Yamaha Factor DX '+l+'"></video><figcaption>'+l+'</figcaption></figure>'}
+s.innerHTML='<h2>Yamaha Factor DX 0 km em vídeo</h2><p>Veja de perto as cores azul e preta. Plano 0 km, entrada de R$ 1.219,90.</p><div class="vg">'+v("azul","Azul")+v("preta","Preta")+'</div><a class="cta" href="https://wa.me/5583998727628?text='+encodeURIComponent("Olá! Vi os vídeos da Yamaha Factor DX 0 km e quero mais informações.")+'">Quero a Factor DX 0 km</a>';
+c.parentNode.insertBefore(s,c);
+});
+</script>
+<style>
+.vd,.vf{position:relative}
+.vx-close{position:absolute;top:10px;right:10px;z-index:3;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 14px;background:rgba(9,20,55,.85);color:#fff;font:700 13px 'Public Sans',sans-serif;cursor:pointer}
+.vx-close:focus-visible{outline:3px solid #1fc34a;outline-offset:2px}
+.vf h2,.vd h2{padding-right:96px}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+Array.prototype.forEach.call(document.querySelectorAll(".vd,.vf"),function(sec){
+var x=document.createElement("button");x.type="button";x.className="vx-close";x.setAttribute("aria-label","Fechar o vídeo");x.innerHTML="✕ Fechar";
+x.addEventListener("click",function(){Array.prototype.forEach.call(sec.querySelectorAll("video"),function(v){try{v.pause()}catch(e){}});sec.style.display="none"});
+sec.insertBefore(x,sec.firstChild);
+});
+});
+</script>
 <script>
 document.addEventListener("DOMContentLoaded",function(){var w=document.querySelector("header.top .wrap");if(!w)return;var l=document.createElement("div");l.innerHTML='<div class="lg">loca<b>gora</b></div><div class="lgs">ALUGUEL DE MOTOS · JOÃO PESSOA</div>';w.insertBefore(l,w.firstChild)});
 </script>
