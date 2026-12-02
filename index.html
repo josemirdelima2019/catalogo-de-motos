@@ -153,6 +153,22 @@ nav.chips{background:transparent!important;border:0!important}
 .tr-b:focus,.tr-b:hover{border-color:#1fc34a}
 .tr-box h3{color:#0a1f8f}
 </style>
+<style>
+.vd{max-width:1040px;margin:14px auto;width:calc(100% - 24px);box-sizing:border-box;background:#fff;border:1.5px solid #d6ddf2;border-radius:20px;padding:18px 16px;font-family:'Public Sans',sans-serif;color:#14202b;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center}
+.vd video{width:min(100%,320px);aspect-ratio:9/16;border-radius:18px;background:#091437;display:block;object-fit:cover}
+.vd .vx{flex:1 1 280px;min-width:0}
+.vd h2{margin:0 0 6px;font:800 24px/1.15 Archivo,sans-serif;color:#0a1f8f}
+.vd p{margin:0 0 12px;color:#566574;font-size:15px}
+.vd a.cta{display:block;text-align:center;background:#1fc34a;color:#fff;font-weight:800;text-decoration:none;padding:14px;border-radius:12px;font-size:16px}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var c=document.getElementById("chips");if(!c)return;
+var s=document.createElement("section");s.className="vd";
+s.innerHTML='<video src="azx-160-xtreme.mp4" poster="azx-160-xtreme-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Vídeo da Avelloz AZX 160 Xtreme preta"></video><div class="vx"><h2>Veja a AZX 160 Xtreme em vídeo</h2><p>Trail urbana da Avelloz, na cor preta. Toque no vídeo para ligar o som.</p><a class="cta" href="https://wa.me/5583998727628?text='+encodeURIComponent("Olá! Vi o vídeo da AZX 160 Xtreme preta e quero mais informações.")+'">Quero a AZX 160 Xtreme</a></div>';
+c.parentNode.insertBefore(s,c);
+});
+</script>
 <script>
 document.addEventListener("DOMContentLoaded",function(){var w=document.querySelector("header.top .wrap");if(!w)return;var l=document.createElement("div");l.innerHTML='<div class="lg">loca<b>gora</b></div><div class="lgs">ALUGUEL DE MOTOS · JOÃO PESSOA</div>';w.insertBefore(l,w.firstChild)});
 </script>
