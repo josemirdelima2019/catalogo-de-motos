@@ -185,8 +185,12 @@ function play(){var p=a.play();if(p&&p.then){p.then(function(){ui(true)},functio
 ui(false);document.body.appendChild(b);
 var user=false;
 b.addEventListener("click",function(e){e.stopPropagation();user=true;if(a.paused)play();else{a.pause();ui(false)}});
-function first(e){if(user||b.contains(e.target))return;user=true;["pointerdown","keydown"].forEach(function(t){document.removeEventListener(t,first,true)});play()}
-["pointerdown","keydown"].forEach(function(t){document.addEventListener(t,first,true)});
+var EV=["click","touchend","keydown"];
+function stop(){EV.forEach(function(t){document.removeEventListener(t,first,true)})}
+function first(e){if(user||b.contains(e.target))return;if(!a.paused){stop();return}play()}
+a.addEventListener("playing",stop);
+a.addEventListener("error",function(){b.className="mz";b.innerHTML='<span class="mi">⚠️</span><span>Música indisponível</span>'});
+EV.forEach(function(t){document.addEventListener(t,first,true)});
 document.addEventListener("visibilitychange",function(){if(document.hidden&&!a.paused){a.pause();ui(false)}});
 });
 </script>
